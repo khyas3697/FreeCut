@@ -1,0 +1,141 @@
+{
+  "entities": {
+    "ExportRecord": {
+      "title": "Export Record",
+      "description": "Metadata for a cropped, trimmed, or graded media export synced to the cloud (never stores media blobs or base64 data).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user who owns this export record.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "filename": {
+          "type": "string",
+          "description": "Output filename for the exported media item.",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "kind": {
+          "type": "string",
+          "description": "Type of exported media.",
+          "enum": ["image", "video"]
+        },
+        "beforeBytes": {
+          "type": "number",
+          "description": "Original file size in bytes."
+        },
+        "afterBytes": {
+          "type": "number",
+          "description": "Exported file size in bytes."
+        },
+        "beforeMeta": {
+          "type": "string",
+          "description": "Original dimensions or duration string.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "afterMeta": {
+          "type": "string",
+          "description": "Exported dimensions or duration string.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "filterName": {
+          "type": "string",
+          "description": "Name of the active filter preset.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "filterIntensity": {
+          "type": "number",
+          "description": "Active filter intensity percentage (0 to 100)."
+        },
+        "driveFileId": {
+          "type": "string",
+          "description": "Optional Google Drive file ID if uploaded to Drive.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$"
+        },
+        "geoLat": {
+          "type": "number",
+          "description": "Optional latitude of a user-pinned shoot location."
+        },
+        "geoLng": {
+          "type": "number",
+          "description": "Optional longitude of a user-pinned shoot location."
+        },
+        "geoLabel": {
+          "type": "string",
+          "description": "Optional user-provided label for the pinned shoot location.",
+          "maxLength": 60
+        },
+        "geoPlaceId": {
+          "type": "string",
+          "description": "Optional Google Place ID reference.",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the record was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the record was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "filename",
+        "kind",
+        "beforeBytes",
+        "afterBytes",
+        "beforeMeta",
+        "afterMeta",
+        "filterName",
+        "filterIntensity",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPreferences": {
+      "title": "User Preferences",
+      "description": "Non-PII per-user display preferences stored privately under the user document.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user owning these preferences.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "theme": {
+          "type": "string",
+          "description": "Preferred UI color theme.",
+          "enum": ["dark", "light"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when preferences were last saved."
+        }
+      },
+      "required": ["ownerId", "theme", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/exports/{exportId}": {
+      "schema": { "$ref": "#/entities/ExportRecord" },
+      "description": "Per-user synced export metadata and optional shoot geotag references."
+    },
+    "/users/{userId}/private/preferences": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "Per-user private UI preferences isolated from any public paths."
+    }
+  }
+}

@@ -1,0 +1,461 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrimVault — Edit &amp; Filters</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e5df805024f5b6d8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#34D399',
+        'on-success': '#003824',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#495C95',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#ACBFFF',
+        'light-on-secondary-container': '#394C84',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BC4800',
+        'light-on-tertiary-container': '#FFEDE6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B4C5FF',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#182D63',
+        'dark-secondary-container': '#33467E',
+        'dark-on-secondary-container': '#A4B6F5',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#BC4800',
+        'dark-on-tertiary-container': '#FFEDE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#0053DB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col justify-between">
+
+    <!-- Top App Bar -->
+    <header class="flex items-center justify-between gap-gutter-md px-page-margin py-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <!-- COMPONENT: button-icon -->
+        <a href="../home/Home.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Home" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-highest">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Edit &amp; Filters</span>
+          <span id="status-subtitle" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Slate • 75%</span>
+        </div>
+      </div>
+
+      <!-- COMPONENT: button-primary -->
+      <a href="../done-export/DoneExport.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-xl py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90">
+        <span data-design-text-token="label-lg">Save</span>
+      </a>
+    </header>
+
+    <!-- Central Media Canvas + Photo/Video Mode Switcher -->
+    <main class="flex-1 flex flex-col items-center justify-center px-page-margin py-gutter-sm gap-gutter-md">
+
+      <!-- Photo / Video Mode Switcher -->
+      <div class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xs" role="group" aria-label="Media type">
+        <button id="mode-photo" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-lg py-gutter-xs font-label text-label-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">image</span>
+          <span data-design-text-token="label-md">Photo</span>
+        </button>
+
+        <button id="mode-video" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center gap-gutter-xs rounded-full bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-lg py-gutter-xs font-label text-label-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">videocam</span>
+          <span data-design-text-token="label-md">Video</span>
+        </button>
+      </div>
+
+      <!-- Preview Frame -->
+      <div class="relative w-full aspect-[4/3] rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest overflow-hidden flex items-center justify-center border border-light-outline-variant dark:border-dark-outline-variant">
+        <img id="preview-media" src="https://lh3.googleusercontent.com/aida/ALJJyrB4jgdE_1ElX5A3YUvdRWbdi6IhwiCG3_U6jjtdaqnKs4L3NahFcrn8RgufQDRPKrp6YQCVhE0Fvldwf3LJ_MPay6esiXGba8i916_nrCntfFVm21QjMLSFFAg4OLsACcUV--aE9jrXn5L-KYU4wIB7YxahlWs4JUXse3xwDDrUkZ3eFG_yp0RAeWC_of8R-8xneQguJclj-eBE49nFI_j-sJLwSX3_eTCZVy4SgWHCCMbyTMJLSs5LpVE5cMo9" alt="Media preview with active filter and color adjustments" class="absolute inset-0 w-full h-full object-cover transition-all duration-state-change ease-state-change" style="filter: contrast(1.12) saturate(0.85) brightness(0.98);" data-stitch-original-src="88265352643c1bc5===../../images/arch_concrete_sample.jpg">
+
+        <!-- Video Playback Overlay (shown in Video mode) -->
+        <div id="video-controls" class="relative z-10 flex items-center justify-center" hidden>
+          <button id="btn-play" type="button" aria-label="Play video preview" class="w-12 h-12 rounded-full bg-dark-surface-container/90 text-dark-on-surface border border-dark-outline-variant flex items-center justify-center transition-transform duration-state-change ease-state-change active:scale-95">
+            <span id="play-icon" class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+          </button>
+        </div>
+
+        <!-- Video Timestamp & Mute Bar (shown in Video mode) -->
+        <div id="video-meta" class="absolute bottom-gutter-md left-gutter-md right-gutter-md z-10 flex items-center justify-between" hidden>
+          <span class="rounded-full bg-dark-surface-container/90 border border-dark-outline-variant px-gutter-md py-gutter-xs font-mono text-mono-sm text-dark-on-surface tabular-nums" data-design-text-token="mono-sm">00:14.6</span>
+          <button id="btn-mute" type="button" aria-label="Mute video audio" aria-pressed="false" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container/90 text-dark-on-surface border border-dark-outline-variant">
+            <span id="mute-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">volume_up</span>
+          </button>
+        </div>
+
+        <!-- Reset / Compare Original Button -->
+        <button id="btn-reset" type="button" aria-label="Reset filters and adjustments" class="absolute top-gutter-md right-gutter-md z-10 inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container/90 text-dark-on-surface border border-dark-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-highest">
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">restart_alt</span>
+          <span data-design-text-token="label-sm">Reset</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Bottom Edit & Filters Sheet -->
+    <footer class="rounded-t-xl bg-light-surface-container dark:bg-dark-surface-container border-t border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Filters / Adjust Tabs -->
+      <div class="grid grid-cols-2 gap-gutter-sm" role="tablist" aria-label="Edit tools">
+        <button id="tab-filters" role="tab" aria-selected="true" type="button" class="rounded-md bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface border border-light-primary dark:border-dark-primary py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Filters</span>
+        </button>
+
+        <button id="tab-adjust" role="tab" aria-selected="false" type="button" class="rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Adjust</span>
+        </button>
+      </div>
+
+      <!-- Filters Panel -->
+      <div id="panel-filters" class="flex flex-col gap-gutter-lg">
+        <!-- Preset Thumbnails -->
+        <div class="grid grid-cols-5 gap-gutter-sm" role="group" aria-label="Filter presets">
+          <button type="button" data-filter="Original" data-css="none" class="filter-preset flex flex-col items-center gap-gutter-xs">
+            <div class="preset-box w-full aspect-square rounded-md overflow-hidden border border-dark-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4jgdE_1ElX5A3YUvdRWbdi6IhwiCG3_U6jjtdaqnKs4L3NahFcrn8RgufQDRPKrp6YQCVhE0Fvldwf3LJ_MPay6esiXGba8i916_nrCntfFVm21QjMLSFFAg4OLsACcUV--aE9jrXn5L-KYU4wIB7YxahlWs4JUXse3xwDDrUkZ3eFG_yp0RAeWC_of8R-8xneQguJclj-eBE49nFI_j-sJLwSX3_eTCZVy4SgWHCCMbyTMJLSs5LpVE5cMo9" alt class="preset-thumb w-full h-full object-cover" data-stitch-original-src="88265352643c1bc5===../../images/arch_concrete_sample.jpg">
+            </div>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Original</span>
+          </button>
+
+          <button type="button" data-filter="Slate" data-css="contrast(1.14) saturate(0.8) brightness(0.97)" class="filter-preset flex flex-col items-center gap-gutter-xs">
+            <div class="preset-box w-full aspect-square rounded-md overflow-hidden border-2 border-light-primary dark:border-dark-primary">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4jgdE_1ElX5A3YUvdRWbdi6IhwiCG3_U6jjtdaqnKs4L3NahFcrn8RgufQDRPKrp6YQCVhE0Fvldwf3LJ_MPay6esiXGba8i916_nrCntfFVm21QjMLSFFAg4OLsACcUV--aE9jrXn5L-KYU4wIB7YxahlWs4JUXse3xwDDrUkZ3eFG_yp0RAeWC_of8R-8xneQguJclj-eBE49nFI_j-sJLwSX3_eTCZVy4SgWHCCMbyTMJLSs5LpVE5cMo9" alt class="preset-thumb w-full h-full object-cover" style="filter: contrast(1.14) saturate(0.8) brightness(0.97);" data-stitch-original-src="88265352643c1bc5===../../images/arch_concrete_sample.jpg">
+            </div>
+            <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Slate</span>
+          </button>
+
+          <button type="button" data-filter="Mono" data-css="grayscale(1) contrast(1.18)" class="filter-preset flex flex-col items-center gap-gutter-xs">
+            <div class="preset-box w-full aspect-square rounded-md overflow-hidden border border-dark-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4jgdE_1ElX5A3YUvdRWbdi6IhwiCG3_U6jjtdaqnKs4L3NahFcrn8RgufQDRPKrp6YQCVhE0Fvldwf3LJ_MPay6esiXGba8i916_nrCntfFVm21QjMLSFFAg4OLsACcUV--aE9jrXn5L-KYU4wIB7YxahlWs4JUXse3xwDDrUkZ3eFG_yp0RAeWC_of8R-8xneQguJclj-eBE49nFI_j-sJLwSX3_eTCZVy4SgWHCCMbyTMJLSs5LpVE5cMo9" alt class="preset-thumb w-full h-full object-cover" style="filter: grayscale(1) contrast(1.18);" data-stitch-original-src="88265352643c1bc5===../../images/arch_concrete_sample.jpg">
+            </div>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Mono</span>
+          </button>
+
+          <button type="button" data-filter="Vivid" data-css="contrast(1.15) saturate(1.35)" class="filter-preset flex flex-col items-center gap-gutter-xs">
+            <div class="preset-box w-full aspect-square rounded-md overflow-hidden border border-dark-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4jgdE_1ElX5A3YUvdRWbdi6IhwiCG3_U6jjtdaqnKs4L3NahFcrn8RgufQDRPKrp6YQCVhE0Fvldwf3LJ_MPay6esiXGba8i916_nrCntfFVm21QjMLSFFAg4OLsACcUV--aE9jrXn5L-KYU4wIB7YxahlWs4JUXse3xwDDrUkZ3eFG_yp0RAeWC_of8R-8xneQguJclj-eBE49nFI_j-sJLwSX3_eTCZVy4SgWHCCMbyTMJLSs5LpVE5cMo9" alt class="preset-thumb w-full h-full object-cover" style="filter: contrast(1.15) saturate(1.35);" data-stitch-original-src="88265352643c1bc5===../../images/arch_concrete_sample.jpg">
+            </div>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Vivid</span>
+          </button>
+
+          <button type="button" data-filter="Warm" data-css="sepia(0.25) saturate(1.15) brightness(1.03)" class="filter-preset flex flex-col items-center gap-gutter-xs">
+            <div class="preset-box w-full aspect-square rounded-md overflow-hidden border border-dark-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4jgdE_1ElX5A3YUvdRWbdi6IhwiCG3_U6jjtdaqnKs4L3NahFcrn8RgufQDRPKrp6YQCVhE0Fvldwf3LJ_MPay6esiXGba8i916_nrCntfFVm21QjMLSFFAg4OLsACcUV--aE9jrXn5L-KYU4wIB7YxahlWs4JUXse3xwDDrUkZ3eFG_yp0RAeWC_of8R-8xneQguJclj-eBE49nFI_j-sJLwSX3_eTCZVy4SgWHCCMbyTMJLSs5LpVE5cMo9" alt class="preset-thumb w-full h-full object-cover" style="filter: sepia(0.25) saturate(1.15) brightness(1.03);" data-stitch-original-src="88265352643c1bc5===../../images/arch_concrete_sample.jpg">
+            </div>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Warm</span>
+          </button>
+        </div>
+
+        <!-- Filter Intensity Slider -->
+        <!-- COMPONENT: slider-continuous -->
+        <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="w-full flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Intensity</span>
+            <span id="intensity-value" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-sm">75%</span>
+          </div>
+          <input id="intensity-slider" type="range" min="0" max="100" value="75" step="1" class="w-full h-2 rounded-full bg-dark-surface-container-highest accent-dark-primary cursor-pointer">
+        </label>
+      </div>
+
+      <!-- Adjust Panel -->
+      <div id="panel-adjust" class="flex flex-col gap-gutter-lg" hidden>
+        <div class="grid grid-cols-4 gap-gutter-xs" role="group" aria-label="Adjustment parameters">
+          <button type="button" data-param="Brightness" data-val="0" class="adjust-chip rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-sm py-gutter-sm font-label text-label-sm">
+            <span data-design-text-token="label-sm">Bright</span>
+          </button>
+          <button type="button" data-param="Contrast" data-val="12" class="adjust-chip rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-sm font-label text-label-sm">
+            <span data-design-text-token="label-sm">Contrast</span>
+          </button>
+          <button type="button" data-param="Saturation" data-val="-10" class="adjust-chip rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-sm font-label text-label-sm">
+            <span data-design-text-token="label-sm">Saturate</span>
+          </button>
+          <button type="button" data-param="Warmth" data-val="0" class="adjust-chip rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-sm font-label text-label-sm">
+            <span data-design-text-token="label-sm">Warmth</span>
+          </button>
+        </div>
+
+        <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="w-full flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span id="adjust-param-label" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Brightness</span>
+            <span id="adjust-param-value" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-sm">0</span>
+          </div>
+          <input id="adjust-slider" type="range" min="-50" max="50" value="0" step="1" class="w-full h-2 rounded-full bg-dark-surface-container-highest accent-dark-primary cursor-pointer">
+        </label>
+      </div>
+
+    </footer>
+  </div>
+
+  <script data-stitch-original-script="d7c66e618a16cbdb===../../images/urban_bridge_video.jpg|||88265352643c1bc5===../../images/arch_concrete_sample.jpg">
+    (function () {
+      var previewMedia = document.getElementById('preview-media');
+      var statusSubtitle = document.getElementById('status-subtitle');
+      var modePhoto = document.getElementById('mode-photo');
+      var modeVideo = document.getElementById('mode-video');
+      var videoControls = document.getElementById('video-controls');
+      var videoMeta = document.getElementById('video-meta');
+      var presetThumbs = document.querySelectorAll('.preset-thumb');
+
+      var activeFilterName = 'Slate';
+      var activeFilterCss = 'contrast(1.14) saturate(0.8) brightness(0.97)';
+      var intensitySlider = document.getElementById('intensity-slider');
+      var intensityValue = document.getElementById('intensity-value');
+
+      var adjustments = { Brightness: 0, Contrast: 12, Saturation: -10, Warmth: 0 };
+      var activeParam = 'Brightness';
+
+      function applyAllFilters() {
+        var b = 1 + adjustments.Brightness / 100;
+        var c = 1 + adjustments.Contrast / 100;
+        var s = 1 + adjustments.Saturation / 100;
+        var w = Math.max(0, adjustments.Warmth / 100);
+        var base = activeFilterCss === 'none' ? '' : activeFilterCss + ' ';
+        previewMedia.style.filter = base + 'brightness(' + b.toFixed(2) + ') contrast(' + c.toFixed(2) + ') saturate(' + s.toFixed(2) + ') sepia(' + (w * 0.5).toFixed(2) + ')';
+        statusSubtitle.textContent = activeFilterName + ' • ' + intensitySlider.value + '%';
+      }
+
+      function setMediaMode(isVideo) {
+        var src = isVideo ? 'https://lh3.googleusercontent.com/aida/ALJJyrA-ozn2tG5M9CCr3Fg6KE0jrJkt_VacQE1uuVaWdpp2vo7ieA9KZPIy0eDe8Bz9g_qf61zvCPn1glHjZd0QYJTvav9lldgSSVJISNPBYpOw8p7Mq4Z47-M9tfnlMs1bHQ_Vm6Yey8WeD6TnI7S7Mi1PRXoIWbwHOn3366uCcYxAvtBgXzM77FyWVxqDnwZRtsZxOcUmC6Y3LKolr5GBpiPDCuN5HFEz2VewZELO8mzPYnzi3OAeNfNCwici' : 'https://lh3.googleusercontent.com/aida/ALJJyrB4jgdE_1ElX5A3YUvdRWbdi6IhwiCG3_U6jjtdaqnKs4L3NahFcrn8RgufQDRPKrp6YQCVhE0Fvldwf3LJ_MPay6esiXGba8i916_nrCntfFVm21QjMLSFFAg4OLsACcUV--aE9jrXn5L-KYU4wIB7YxahlWs4JUXse3xwDDrUkZ3eFG_yp0RAeWC_of8R-8xneQguJclj-eBE49nFI_j-sJLwSX3_eTCZVy4SgWHCCMbyTMJLSs5LpVE5cMo9';
+        previewMedia.src = src;
+        presetThumbs.forEach(function (img) { img.src = src; });
+        videoControls.hidden = !isVideo;
+        videoMeta.hidden = !isVideo;
+
+        modePhoto.setAttribute('aria-pressed', String(!isVideo));
+        modeVideo.setAttribute('aria-pressed', String(isVideo));
+        var activeCls = 'inline-flex items-center gap-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-lg py-gutter-xs font-label text-label-md transition-colors duration-state-change ease-state-change';
+        var idleCls = 'inline-flex items-center gap-gutter-xs rounded-full bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-lg py-gutter-xs font-label text-label-md transition-colors duration-state-change ease-state-change';
+        modePhoto.className = isVideo ? idleCls : activeCls;
+        modeVideo.className = isVideo ? activeCls : idleCls;
+      }
+
+      modePhoto.addEventListener('click', function () { setMediaMode(false); });
+      modeVideo.addEventListener('click', function () { setMediaMode(true); });
+
+      var btnPlay = document.getElementById('btn-play');
+      var playIcon = document.getElementById('play-icon');
+      var playing = false;
+      btnPlay.addEventListener('click', function () {
+        playing = !playing;
+        playIcon.textContent = playing ? 'pause' : 'play_arrow';
+      });
+
+      var btnMute = document.getElementById('btn-mute');
+      var muteIcon = document.getElementById('mute-icon');
+      var muted = false;
+      btnMute.addEventListener('click', function () {
+        muted = !muted;
+        btnMute.setAttribute('aria-pressed', String(muted));
+        muteIcon.textContent = muted ? 'volume_off' : 'volume_up';
+      });
+
+      var tabFilters = document.getElementById('tab-filters');
+      var tabAdjust = document.getElementById('tab-adjust');
+      var panelFilters = document.getElementById('panel-filters');
+      var panelAdjust = document.getElementById('panel-adjust');
+
+      function switchTab(showFilters) {
+        panelFilters.hidden = !showFilters;
+        panelAdjust.hidden = showFilters;
+        tabFilters.setAttribute('aria-selected', String(showFilters));
+        tabAdjust.setAttribute('aria-selected', String(!showFilters));
+        var activeTabCls = 'rounded-md bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface border border-light-primary dark:border-dark-primary py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change';
+        var idleTabCls = 'rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change';
+        tabFilters.className = showFilters ? activeTabCls : idleTabCls;
+        tabAdjust.className = showFilters ? idleTabCls : activeTabCls;
+      }
+
+      tabFilters.addEventListener('click', function () { switchTab(true); });
+      tabAdjust.addEventListener('click', function () { switchTab(false); });
+
+      var presets = document.querySelectorAll('.filter-preset');
+      presets.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          presets.forEach(function (p) {
+            p.querySelector('.preset-box').className = 'preset-box w-full aspect-square rounded-md overflow-hidden border border-dark-outline-variant';
+            p.querySelector('span').className = 'font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant';
+          });
+          btn.querySelector('.preset-box').className = 'preset-box w-full aspect-square rounded-md overflow-hidden border-2 border-light-primary dark:border-dark-primary';
+          btn.querySelector('span').className = 'font-label text-label-sm text-light-primary dark:text-dark-primary';
+          activeFilterName = btn.dataset.filter;
+          activeFilterCss = btn.dataset.css;
+          applyAllFilters();
+        });
+      });
+
+      intensitySlider.addEventListener('input', function () {
+        intensityValue.textContent = intensitySlider.value + '%';
+        applyAllFilters();
+      });
+
+      var adjustChips = document.querySelectorAll('.adjust-chip');
+      var adjustSlider = document.getElementById('adjust-slider');
+      var adjustParamLabel = document.getElementById('adjust-param-label');
+      var adjustParamValue = document.getElementById('adjust-param-value');
+
+      adjustChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          adjustChips.forEach(function (c) {
+            c.className = 'adjust-chip rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-sm font-label text-label-sm';
+          });
+          chip.className = 'adjust-chip rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-sm py-gutter-sm font-label text-label-sm';
+          activeParam = chip.dataset.param;
+          adjustParamLabel.textContent = activeParam;
+          adjustSlider.value = adjustments[activeParam];
+          adjustParamValue.textContent = (adjustments[activeParam] > 0 ? '+' : '') + adjustments[activeParam];
+        });
+      });
+
+      adjustSlider.addEventListener('input', function () {
+        var v = parseInt(adjustSlider.value, 10);
+        adjustments[activeParam] = v;
+        adjustParamValue.textContent = (v > 0 ? '+' : '') + v;
+        applyAllFilters();
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', function () {
+        adjustments = { Brightness: 0, Contrast: 0, Saturation: 0, Warmth: 0 };
+        activeFilterName = 'Original';
+        activeFilterCss = 'none';
+        intensitySlider.value = 100;
+        intensityValue.textContent = '100%';
+        adjustSlider.value = 0;
+        adjustParamValue.textContent = '0';
+        presets.forEach(function (p, i) {
+          p.querySelector('.preset-box').className = i === 0
+            ? 'preset-box w-full aspect-square rounded-md overflow-hidden border-2 border-light-primary dark:border-dark-primary'
+            : 'preset-box w-full aspect-square rounded-md overflow-hidden border border-dark-outline-variant';
+          p.querySelector('span').className = i === 0
+            ? 'font-label text-label-sm text-light-primary dark:text-dark-primary'
+            : 'font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant';
+        });
+        applyAllFilters();
+      });
+    })();
+  </script>
+
+
+</body></html>

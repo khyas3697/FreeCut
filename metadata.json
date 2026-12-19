@@ -1,0 +1,6 @@
+{
+  "name": "TrimVault",
+  "description": "Private, offline-first image and video cropper, trimmer, and color filter studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

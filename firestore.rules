@@ -1,0 +1,183 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidOptionalString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidOptionalPatternString(data, field, maxLen, pattern) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen && data[field].matches(pattern));
+    }
+
+    function isValidOptionalNumber(data, field, minVal, maxVal) {
+      return !(field in data) || (data[field] is number && data[field] >= minVal && data[field] <= maxVal);
+    }
+
+    // --- Entity Validation Blueprints (Synced verbatim with firebase-blueprint.json) ---
+    function isValidExportRecord(data, userId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'filename',
+          'kind',
+          'beforeBytes',
+          'afterBytes',
+          'beforeMeta',
+          'afterMeta',
+          'filterName',
+          'filterIntensity',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'filename',
+          'kind',
+          'beforeBytes',
+          'afterBytes',
+          'beforeMeta',
+          'afterMeta',
+          'filterName',
+          'filterIntensity',
+          'driveFileId',
+          'geoLat',
+          'geoLng',
+          'geoLabel',
+          'geoPlaceId',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerId is string
+        && data.ownerId.size() >= 1
+        && data.ownerId.size() <= 128
+        && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.filename is string
+        && data.filename.size() >= 1
+        && data.filename.size() <= 180
+        && data.kind is string
+        && data.kind in ['image', 'video']
+        && data.beforeBytes is number
+        && data.beforeBytes >= 0
+        && data.beforeBytes <= 107374182400
+        && data.afterBytes is number
+        && data.afterBytes >= 0
+        && data.afterBytes <= 107374182400
+        && data.beforeMeta is string
+        && data.beforeMeta.size() >= 1
+        && data.beforeMeta.size() <= 40
+        && data.afterMeta is string
+        && data.afterMeta.size() >= 1
+        && data.afterMeta.size() <= 40
+        && data.filterName is string
+        && data.filterName.size() >= 1
+        && data.filterName.size() <= 40
+        && data.filterIntensity is number
+        && data.filterIntensity >= 0
+        && data.filterIntensity <= 100
+        && isValidOptionalPatternString(data, 'driveFileId', 128, '^[a-zA-Z0-9_\\-]*$')
+        && isValidOptionalNumber(data, 'geoLat', -90, 90)
+        && isValidOptionalNumber(data, 'geoLng', -180, 180)
+        && isValidOptionalString(data, 'geoLabel', 60)
+        && isValidOptionalString(data, 'geoPlaceId', 200)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserPreferences(data, userId) {
+      return data.keys().hasAll(['ownerId', 'theme', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'theme', 'updatedAt'])
+        && data.ownerId is string
+        && data.ownerId.size() >= 1
+        && data.ownerId.size() <= 128
+        && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.theme is string
+        && data.theme in ['dark', 'light']
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+    match /users/{userId}/exports/{exportId} {
+      allow get: if isOwner(userId) && isValidId(userId) && isValidId(exportId);
+      allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidId(exportId)
+        && isValidExportRecord(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && isValidId(exportId)
+        && isValidExportRecord(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Update geotag metadata
+          incoming().diff(existing()).affectedKeys().hasOnly(['geoLat', 'geoLng', 'geoLabel', 'geoPlaceId', 'updatedAt'])
+          // Action: Link Google Drive file ID
+          || incoming().diff(existing()).affectedKeys().hasOnly(['driveFileId', 'updatedAt'])
+          // Action: Update export summary fields
+          || incoming().diff(existing()).affectedKeys().hasOnly(['filename', 'kind', 'beforeBytes', 'afterBytes', 'beforeMeta', 'afterMeta', 'filterName', 'filterIntensity', 'driveFileId', 'geoLat', 'geoLng', 'geoLabel', 'geoPlaceId', 'updatedAt'])
+        );
+
+      allow delete: if isOwner(userId) && isValidId(userId) && isValidId(exportId);
+    }
+
+    match /users/{userId}/private/{docId} {
+      allow get: if isOwner(userId) && isValidId(userId) && docId == 'preferences';
+      allow list: if false;
+
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && docId == 'preferences'
+        && isValidUserPreferences(incoming(), userId)
+        && incoming().updatedAt == request.time;
+
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && docId == 'preferences'
+        && isValidUserPreferences(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['theme', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(userId) && docId == 'preferences';
+    }
+  }
+}
