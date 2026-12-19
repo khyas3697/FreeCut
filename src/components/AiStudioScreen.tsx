@@ -80,6 +80,10 @@ export function AiStudioScreen({
     }
   };
 
+  const aiProxyBase = (
+    (import.meta.env.VITE_AI_PROXY_URL as string | undefined) ?? ''
+  ).replace(/\/+$/, '');
+
   const requestSuggestGrade = async () => {
     if (!isProPreview) {
       onOpenProModal();
@@ -89,7 +93,7 @@ export function AiStudioScreen({
     setGradeError(null);
     try {
       const encoded = await imageUrlToCompactBase64(imageMedia.url);
-      const res = await fetch('/api/ai/suggest-grade', {
+      const res = await fetch(`${aiProxyBase}/api/ai/suggest-grade`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -121,7 +125,7 @@ export function AiStudioScreen({
     setCaptionError(null);
     try {
       const encoded = await imageUrlToCompactBase64(imageMedia.url);
-      const res = await fetch('/api/ai/caption', {
+      const res = await fetch(`${aiProxyBase}/api/ai/caption`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
